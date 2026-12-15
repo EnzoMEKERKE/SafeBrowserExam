@@ -8,6 +8,8 @@ CFG=${1:-$(find "$D" -maxdepth 1 -type f -iname '*.seb' -printf '%T@ %p\n' | sor
 exec >"$HOME/Applications/seb/session.log" 2>&1
 echo "$(date) config: $CFG"
 [ -f "$CFG" ] || { echo "Aucun fichier .seb trouve dans $D"; exit 1; }
+# Desactive Ctrl+Alt+F1..F12 (consoles) dans cette session uniquement
+setxkbmap -option srvrkeys:none || { echo "Blocage de Ctrl+Alt+Fn impossible, arret"; exit 1; }
 xset s off -dpms 2>/dev/null
 xsetroot -cursor_name left_ptr 2>/dev/null
 "$HOME/Applications/seb/safe-exam-browser-qt-x86_64.AppImage" "$CFG"
